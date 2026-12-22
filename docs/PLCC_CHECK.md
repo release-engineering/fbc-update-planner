@@ -4,8 +4,7 @@
 the source-preserving PLCC Dataset API with the catalog inventory and existing
 FBC translation pipeline. `cmd/plcc-check` loads inputs and writes artifacts;
 text, JSON, and Slack reports share the same assessment. The daily workflows
-build and invoke this command directly. It replaces `scripts/plcc-check.sh`;
-`plcc2fbc` remains the conversion CLI.
+build and invoke this command directly. `plcc2fbc` remains the conversion CLI.
 
 ## Reporting command
 
@@ -37,6 +36,26 @@ first-seen order is preserved. An empty file is an error.
 | `--plcc` | Save filtered PLCC instead of FBC output |
 | `--webhook CSV` | Generate Slack sections: `summary`, `table`, `list`, `details` |
 | `-h, --help` | Print usage |
+
+### Migrating from the shell script
+
+`scripts/plcc-check.sh` is a deprecated wrapper. It builds `plcc-check`, passes
+through the flags and optional operator-list file, and writes a deprecation
+warning to stderr. The Go command supplies the reports and artifacts in both
+cases. From the repository root, migrate to calling the binary directly:
+
+```sh
+# Before
+scripts/plcc-check.sh --validators syntax,catalog -o report scripts/top-operators
+
+# After
+make plcc-check
+bin/plcc-check --validators syntax,catalog -o report scripts/top-operators
+```
+
+`--plcc` now saves filtered PLCC data and still checks FBC translation. Review
+the [generated artifacts](#artifacts) and [Slack section selectors](#slack) when
+updating automation that consumes the reports.
 
 ### Operator configuration
 
