@@ -39,7 +39,7 @@ const catalogFixture = "../../internal/plcccheck/testdata/catalog.json"
 func writeTestFile(t *testing.T, dir, name, text string) string {
 	t.Helper()
 	path := filepath.Join(dir, name)
-	if err := os.WriteFile(path, []byte(text), 0644); err != nil {
+	if err := os.WriteFile(path, []byte(text), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	return path
@@ -189,7 +189,7 @@ func TestRunErrors(t *testing.T) {
 		{"missing catalog", []string{"--catalog-input", "missing-catalog.json"}, nil, "open rendered catalog"},
 		{"missing operators", []string{"missing-operators"}, nil, "read operators file"},
 		{"publish failure", nil, func(t *testing.T, dir string) {
-			if err := os.Mkdir(filepath.Join(dir, "assessment.json"), 0755); err != nil {
+			if err := os.Mkdir(filepath.Join(dir, "assessment.json"), 0o755); err != nil {
 				t.Fatal(err)
 			}
 		}, "publish assessment.json"},
@@ -239,7 +239,7 @@ func TestRunOpmFailure(t *testing.T) {
 	}
 	dir := t.TempDir()
 	path := writeTestFile(t, dir, "opm", "#!/bin/sh\nprintf 'registry failed' >&2\nexit 9\n")
-	if err := os.Chmod(path, 0755); err != nil {
+	if err := os.Chmod(path, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir)

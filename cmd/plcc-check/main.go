@@ -59,7 +59,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 	if err != nil || opts == nil {
 		return err
 	}
-	if err := os.MkdirAll(opts.output, 0755); err != nil {
+	if err := os.MkdirAll(opts.output, 0o755); err != nil {
 		return fmt.Errorf("create output directory: %w", err)
 	}
 	// A failed rerun must not leave a previous payload available for posting.
