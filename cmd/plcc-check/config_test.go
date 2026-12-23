@@ -83,7 +83,7 @@ func TestRunConfigErrorsBeforeLoading(t *testing.T) {
 	}{
 		{[]string{"--config", ""}, "--config must not be empty"},
 		{[]string{"--config", config, "operators"}, "mutually exclusive"},
-		{[]string{"--config", "missing.yaml"}, "read configuration"},
+		{[]string{"--config", "missing.yaml"}, "reading configuration"},
 		{[]string{"--config", config}, "selected must contain"},
 	} {
 		// A nonexistent source ensures configuration errors precede input I/O.

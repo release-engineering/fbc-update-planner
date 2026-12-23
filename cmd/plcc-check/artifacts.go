@@ -85,12 +85,12 @@ func writeArtifacts(opts *options, assessment *plcccheck.Assessment, result *plc
 	}
 	stage, err := os.MkdirTemp(opts.output, ".plcc-check-*")
 	if err != nil {
-		return fmt.Errorf("stage artifacts: %w", err)
+		return fmt.Errorf("staging artifacts: %w", err)
 	}
 	defer func() { _ = os.RemoveAll(stage) }()
 	for _, file := range files {
 		if err := writeArtifact(filepath.Join(stage, file.name), file.write); err != nil {
-			return fmt.Errorf("write %s: %w", file.name, err)
+			return fmt.Errorf("writing %s: %w", file.name, err)
 		}
 	}
 	if err := removeArtifact(filepath.Join(opts.output, unused)); err != nil {
@@ -103,7 +103,7 @@ func writeArtifacts(opts *options, assessment *plcccheck.Assessment, result *plc
 	}
 	for _, file := range files {
 		if err := os.Rename(filepath.Join(stage, file.name), filepath.Join(opts.output, file.name)); err != nil {
-			return fmt.Errorf("publish %s: %w", file.name, err)
+			return fmt.Errorf("publishing %s: %w", file.name, err)
 		}
 	}
 	return nil
@@ -128,7 +128,7 @@ func writeArtifact(path string, write func(io.Writer) error) error {
 func removeArtifact(path string) error {
 	err := os.Remove(path)
 	if err != nil && !errors.Is(err, os.ErrNotExist) {
-		return fmt.Errorf("remove stale artifact %s: %w", path, err)
+		return fmt.Errorf("removing stale artifact %s: %w", path, err)
 	}
 	return nil
 }

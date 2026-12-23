@@ -185,14 +185,14 @@ func TestRunErrors(t *testing.T) {
 		{"catalog conflict", []string{"--catalog-image", "image", "--catalog-input", catalogFixture}, nil, "mutually exclusive"},
 		{"invalid validators", []string{"--validators", "bogus"}, nil, "bogus"},
 		{"invalid webhook", []string{"--webhook", "summary,"}, nil, "unsupported webhook section"},
-		{"missing source", []string{"-i", "missing-file.json"}, nil, "load PLCC"},
-		{"missing catalog", []string{"--catalog-input", "missing-catalog.json"}, nil, "open rendered catalog"},
-		{"missing operators", []string{"missing-operators"}, nil, "read operators file"},
+		{"missing source", []string{"-i", "missing-file.json"}, nil, "loading PLCC data"},
+		{"missing catalog", []string{"--catalog-input", "missing-catalog.json"}, nil, "opening rendered catalog"},
+		{"missing operators", []string{"missing-operators"}, nil, "reading operators file"},
 		{"publish failure", nil, func(t *testing.T, dir string) {
 			if err := os.Mkdir(filepath.Join(dir, "assessment.json"), 0o755); err != nil {
 				t.Fatal(err)
 			}
-		}, "publish assessment.json"},
+		}, "publishing assessment.json"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -222,7 +222,7 @@ func TestRunFailedRerunAndMalformedCatalog(t *testing.T) {
 	writeTestFile(t, dir, "slack-payload.json", "{}")
 	badCatalog := writeTestFile(t, t.TempDir(), "catalog.json", "{")
 	err := run(t.Context(), []string{"-i", sourceFixture, "-o", dir, "--catalog-input", badCatalog}, io.Discard)
-	if err == nil || !strings.Contains(err.Error(), "parse rendered catalog") {
+	if err == nil || !strings.Contains(err.Error(), "parsing rendered catalog") {
 		t.Fatalf("error = %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "slack-payload.json")); !errors.Is(err, os.ErrNotExist) {

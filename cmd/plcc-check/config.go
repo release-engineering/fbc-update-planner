@@ -47,7 +47,7 @@ type skipGroup struct {
 func readConfig(path string) ([]string, map[string]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, nil, fmt.Errorf("read configuration: %w", err)
+		return nil, nil, fmt.Errorf("reading configuration: %w", err)
 	}
 	names, skips, err := parseConfig(data)
 	if err != nil {
@@ -62,7 +62,7 @@ func parseConfig(data []byte) ([]string, map[string]string, error) {
 	documents := goyaml.NewDecoder(bytes.NewReader(data))
 	var document any
 	if err := documents.Decode(&document); err != nil {
-		return nil, nil, fmt.Errorf("read YAML document: %w", err)
+		return nil, nil, fmt.Errorf("reading YAML document: %w", err)
 	}
 	if err := documents.Decode(&document); !errors.Is(err, io.EOF) {
 		return nil, nil, fmt.Errorf("expected a single YAML document")

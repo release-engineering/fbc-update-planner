@@ -60,7 +60,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 		return err
 	}
 	if err := os.MkdirAll(opts.output, 0o755); err != nil {
-		return fmt.Errorf("create output directory: %w", err)
+		return fmt.Errorf("creating output directory: %w", err)
 	}
 	// A failed rerun must not leave a previous payload available for posting.
 	payloadPath := filepath.Join(opts.output, "slack-payload.json")
@@ -69,7 +69,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 	}
 	logFile, err := os.Create(filepath.Join(opts.output, "slog.json"))
 	if err != nil {
-		return fmt.Errorf("create run log: %w", err)
+		return fmt.Errorf("creating run log: %w", err)
 	}
 	logger := slog.New(slog.NewJSONHandler(logFile, nil))
 	defer func() {
@@ -110,7 +110,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 		source, err = plcc.Load(opts.input)
 	}
 	if err != nil {
-		return fmt.Errorf("load PLCC: %w", err)
+		return fmt.Errorf("loading PLCC data: %w", err)
 	}
 	logger.Info("loaded PLCC snapshot", "products", len(source.Data))
 	inventory, err := loadCatalog(ctx, opts)
@@ -122,7 +122,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 	}
 	assessment, err := plcccheck.Assess(source, inventory, plcc.DatasetOptions{Packages: names, Validators: opts.validators})
 	if err != nil {
-		return fmt.Errorf("assess lifecycle data: %w", err)
+		return fmt.Errorf("assessing lifecycle data: %w", err)
 	}
 	if err := assessment.ApplySkips(skips); err != nil {
 		return err
@@ -142,7 +142,7 @@ func run(ctx context.Context, args []string, stdout io.Writer) (err error) {
 		return err
 	}
 	if _, err := io.WriteString(stdout, summary); err != nil {
-		return fmt.Errorf("write summary to stdout: %w", err)
+		return fmt.Errorf("writing summary to stdout: %w", err)
 	}
 	logger.Info("assessment complete", "operators", result.Summary.Total, "skipped", result.Summary.Skipped, "fullyOK", result.Summary.FullyOK)
 	return nil
@@ -225,7 +225,7 @@ func parseOptions(args []string, stdout io.Writer) (*options, error) {
 func readOperators(path string) ([]string, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, fmt.Errorf("read operators file: %w", err)
+		return nil, fmt.Errorf("reading operators file: %w", err)
 	}
 	var names []string
 	for _, line := range strings.Split(string(data), "\n") {
@@ -250,12 +250,12 @@ func loadCatalog(ctx context.Context, opts *options) (*catalog.Inventory, error)
 	}
 	file, err := os.Open(opts.catalogInput)
 	if err != nil {
-		return nil, fmt.Errorf("open rendered catalog: %w", err)
+		return nil, fmt.Errorf("opening rendered catalog: %w", err)
 	}
 	defer func() { _ = file.Close() }()
 	inventory, err := catalog.Parse(file)
 	if err != nil {
-		return nil, fmt.Errorf("parse rendered catalog: %w", err)
+		return nil, fmt.Errorf("parsing rendered catalog: %w", err)
 	}
 	return inventory, nil
 }
