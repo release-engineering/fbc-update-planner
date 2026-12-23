@@ -36,11 +36,15 @@ import (
 )
 
 type options struct {
-	output, input, catalogImage, catalogInput, operatorsFile string
-	configFile                                               string
-	validators                                               []string
-	dumpPLCC                                                 bool
-	slack                                                    *plcccheck.SlackOptions
+	output        string
+	input         string
+	catalogImage  string
+	catalogInput  string
+	operatorsFile string
+	configFile    string
+	validators    []string
+	dumpPLCC      bool
+	slack         *plcccheck.SlackOptions
 }
 
 func main() {
