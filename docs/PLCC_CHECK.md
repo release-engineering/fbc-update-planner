@@ -63,6 +63,14 @@ automation parsed the shell script's text output, read `assessment.json`. Use
 `summary` for counts and `assessment.packages` for each operator's action,
 status, and findings.
 
+The shell script grouped PLCC validation reasons in `validation.jsonl` by
+source product for product rules and by package for catalog rules. The Go
+command writes one `report.ValidationResult` record per affected operator and
+pipeline failure. PLCC validation failures produce separate records by failed
+rule and source product. A record can contain several reasons, and `packageName`
+can repeat. For source-product indices and validator metadata, read
+`assessment.packages[].failures` in `assessment.json`.
+
 ### Operator configuration
 
 Use `--config FILE` for one YAML document containing selection and grouped
