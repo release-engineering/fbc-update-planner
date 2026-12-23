@@ -57,6 +57,12 @@ bin/plcc-check --validators syntax,catalog -o report scripts/top-operators
 the [generated artifacts](#artifacts) and [Slack section selectors](#slack) when
 updating automation that consumes the reports.
 
+`summary.txt` and stdout use the new [report layout](#report-contract), including
+an action column and status counts that exclude skipped operators. If your
+automation parsed the shell script's text output, read `assessment.json`. Use
+`summary` for counts and `assessment.packages` for each operator's action,
+status, and findings.
+
 ### Operator configuration
 
 Use `--config FILE` for one YAML document containing selection and grouped
