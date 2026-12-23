@@ -18,7 +18,7 @@ RUN LDFLAGS="-s -w" make COMMIT="${COMMIT}" build
 
 ## Final image
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1797914194
+FROM registry.access.redhat.com/ubi9/ubi-minimal:9.9-1798010985
 
 ARG VERSION
 LABEL \
