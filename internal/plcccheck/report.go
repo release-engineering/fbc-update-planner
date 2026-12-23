@@ -38,6 +38,7 @@ type Summary struct {
 	FullyOK    int            `json:"fullyOK"`
 }
 
+// PLCCCounts counts non-skipped operators by PLCC status.
 type PLCCCounts struct {
 	OK         int `json:"ok"`
 	Missing    int `json:"missing"`
@@ -47,6 +48,7 @@ type PLCCCounts struct {
 	Duplicate  int `json:"duplicate"`
 }
 
+// CatalogCounts counts non-skipped operators by catalog coverage status.
 type CatalogCounts struct {
 	OK         int `json:"ok"`
 	Missing    int `json:"missing"`

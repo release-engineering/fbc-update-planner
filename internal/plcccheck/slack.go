@@ -34,6 +34,7 @@ type SlackOptions struct {
 	RunURL  string
 }
 
+// SlackPayload contains the fallback text and Block Kit blocks for a Slack report.
 type SlackPayload struct {
 	Text   string       `json:"text"`
 	Blocks []slackBlock `json:"blocks"`
